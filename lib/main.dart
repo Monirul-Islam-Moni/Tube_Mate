@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:tube_mate/core/di/di_controller.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  dotenv.load(fileName: ".env");
+  await dotenv.load(fileName: ".env");
+  await DiController.initDi();
   runApp(const MyApp());
 }
 

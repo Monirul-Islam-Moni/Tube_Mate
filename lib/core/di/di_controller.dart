@@ -17,13 +17,16 @@ final di = GetIt.instance;
 void _init() => di.init();
 
 class DiController {
-  final mainBaseUrl = dotenv.get("BASE_URL");
+  DiController._();
+
+  static final _mainBaseUrl = dotenv.get("BASE_URL");
 
   static Future<void> initDi({String? baseUrl}) async {
+    await _regDiServices(baseUrl ?? _mainBaseUrl);
     _init();
   }
 
-  Future<void> _regDiServices(String baseUrl) async {
+  static Future<void> _regDiServices(String baseUrl) async {
     di.registerLazySingleton<ApiClient>(
       () => ApiClient(
         Dio(BaseOptions(baseUrl: baseUrl))
